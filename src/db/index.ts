@@ -4,7 +4,7 @@ import postgres from "postgres";
 import * as schema from "./schema";
 
 // Tijdens 'next build' is er geen database; de verbinding wordt pas gelegd bij de eerste query.
-const url = process.env.DATABASE_URL ?? "postgres://familie:familie@localhost:5432/familie";
+const url = process.env.DATABASE_URL ?? "postgres://familie:familie@localhost:4001/familie";
 
 // Eén verbinding hergebruiken, ook bij hot reload in development.
 const globalForDb = globalThis as unknown as { sql?: ReturnType<typeof postgres> };

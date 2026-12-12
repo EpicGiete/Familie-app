@@ -11,7 +11,7 @@ cp .env.example .env      # pas het databasewachtwoord aan
 docker compose up -d --build
 ```
 
-Surf in Chrome naar <http://localhost:3000>. Bij de eerste keer maak je het eerste ouderaccount aan.
+Surf in Chrome naar <http://localhost:4000>. De database luistert lokaal op poort 4001. Andere poorten kies je met `APP_PORT` en `DB_PORT` in `.env`. Bij de eerste keer maak je het eerste ouderaccount aan.
 De andere gezinsleden voeg je toe via **Instellingen → Gebruikers**.
 
 Installeren als app: open de pagina in Chrome en kies in het menu **Installeren** (of **Toevoegen aan
@@ -33,7 +33,7 @@ altijd minstens één actieve ouder over, zodat niemand zichzelf kan buitensluit
 ```bash
 npm install
 npm run db:up             # alleen PostgreSQL in Docker
-npm run dev               # http://localhost:3000, DATABASE_URL uit .env
+npm run dev               # http://localhost:4000, DATABASE_URL uit .env
 ```
 
 Na een wijziging in `src/db/schema.ts`: `npm run db:generate`. Migraties lopen automatisch bij het

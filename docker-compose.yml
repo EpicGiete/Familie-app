@@ -1,11 +1,11 @@
 # Start alles lokaal met:  docker compose up -d --build
-# Daarna surf je in Chrome naar http://localhost:3000
+# Daarna surf je in Chrome naar http://localhost:4000
 services:
   app:
     build: .
     restart: unless-stopped
     ports:
-      - "${APP_PORT:-3000}:3000"
+      - "${APP_PORT:-4000}:4000"
     environment:
       DATABASE_URL: postgres://${POSTGRES_USER:-familie}:${POSTGRES_PASSWORD:-familie}@db:5432/${POSTGRES_DB:-familie}
       # Zet op true zodra de app via https bereikbaar is (homeserver met web access).
@@ -23,6 +23,9 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-familie}
       POSTGRES_DB: ${POSTGRES_DB:-familie}
       TZ: Europe/Brussels
+    ports:
+      # Alleen bereikbaar vanaf deze computer, voor 'npm run dev'.
+      - "127.0.0.1:${DB_PORT:-4001}:5432"
     volumes:
       - db-data:/var/lib/postgresql/data
     healthcheck:
