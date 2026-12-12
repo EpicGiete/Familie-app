@@ -39,6 +39,18 @@ npm run dev               # http://localhost:4000, DATABASE_URL uit .env
 Na een wijziging in `src/db/schema.ts`: `npm run db:generate`. Migraties lopen automatisch bij het
 opstarten van de app.
 
+## Google Agenda
+
+Via **Agenda → Google Agenda**:
+
+- **Google Agenda tonen in de app**: een ouder plakt het *geheime adres in iCal-indeling* van een Google-agenda.
+  De app haalt die afspraken elk kwartier op (alleen lezen).
+- **Gezinsagenda tonen in Google Agenda**: elke gebruiker maakt een persoonlijk adres en voegt dat in Google
+  Agenda toe via *Andere agenda's → Via URL*. Dat werkt pas als de app via internet bereikbaar is.
+
+Een volledige tweerichtingskoppeling (afspraken in Google aanmaken vanuit de app) kan later met de Google
+Calendar API.
+
 ## Techniek
 
 - Next.js (App Router, TypeScript) met Tailwind CSS
@@ -49,6 +61,6 @@ opstarten van de app.
 ## Plan
 
 1. **Basis**: login, rollen, instellingen, Docker ✅
-2. Gedeelde agenda (met Google Agenda) en boodschappenlijst
+2. **Agenda en boodschappen**: gedeelde agenda met Google Agenda-koppeling, boodschappenlijst, live bijwerken ✅
 3. Gezinsfinanciën (import van bankafschriften, budgetten)
 4. Muurscherm en koppeling met Qbus, EMS en Sonos
