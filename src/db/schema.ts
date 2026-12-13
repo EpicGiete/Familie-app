@@ -123,6 +123,7 @@ export const shoppingItems = pgTable("shopping_items", {
   name: text("name").notNull(),
   quantity: text("quantity"),
   category: text("category").notNull().default("andere"),
+  storeId: uuid("store_id").references(() => stores.id, { onDelete: "set null" }),
   checked: boolean("checked").notNull().default(false),
   checkedAt: timestamp("checked_at", { withTimezone: true }),
   addedBy: uuid("added_by").references(() => users.id, { onDelete: "set null" }),
@@ -134,6 +135,7 @@ export const shoppingHistory = pgTable("shopping_history", {
   key: text("key").primaryKey(), // naam in kleine letters
   name: text("name").notNull(),
   category: text("category").notNull(),
+  storeId: uuid("store_id").references(() => stores.id, { onDelete: "set null" }),
   timesAdded: integer("times_added").notNull().default(1),
   lastAddedAt: timestamp("last_added_at", { withTimezone: true }).notNull().defaultNow(),
 });
@@ -178,6 +180,9 @@ export const stores = pgTable("stores", {
   name: text("name").notNull(),
   key: text("key").notNull().unique(), // genormaliseerde naam, bv. "colruyt"
   categoryId: text("category_id").references(() => financeCategories.id, { onDelete: "set null" }),
+  // Tonen als keuze bij de boodschappenlijst.
+  forShopping: boolean("for_shopping").notNull().default(false),
+  sort: integer("sort").notNull().default(100),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 

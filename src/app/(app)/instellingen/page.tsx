@@ -15,7 +15,7 @@ export default async function SettingsPage() {
     <div className="space-y-6">
       <h1 className="text-2xl font-semibold">Instellingen</h1>
       {canManage && (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-3">
           <Link href="/instellingen/gebruikers" className="card hover:border-indigo-300">
             <div className="text-2xl">👨‍👩‍👧‍👧</div>
             <div className="mt-2 font-medium">Gebruikers</div>
@@ -25,6 +25,11 @@ export default async function SettingsPage() {
             <div className="text-2xl">🔐</div>
             <div className="mt-2 font-medium">Toegangsrechten</div>
             <p className="text-sm text-slate-500">Bepaal per rol wat kinderen en externen mogen</p>
+          </Link>
+          <Link href="/instellingen/winkels" className="card hover:border-indigo-300">
+            <div className="text-2xl">🏪</div>
+            <div className="mt-2 font-medium">Winkels</div>
+            <p className="text-sm text-slate-500">Winkels voor de boodschappenlijst en de financiën</p>
           </Link>
         </div>
       )}

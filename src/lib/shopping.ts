@@ -28,9 +28,10 @@ const GUESSES: Record<string, string[]> = {
 };
 
 export function guessCategory(name: string): CategoryId {
-  const n = name.toLowerCase();
+  const n = ` ${name.toLowerCase()}`;
+  // Alleen aan het begin van een woord zoeken: "shampoo" is geen "ham".
   for (const [cat, words] of Object.entries(GUESSES)) {
-    if (words.some((w) => n.includes(w))) return cat as CategoryId;
+    if (words.some((w) => n.includes(` ${w}`) || n.includes(`-${w}`))) return cat as CategoryId;
   }
   return "andere";
 }

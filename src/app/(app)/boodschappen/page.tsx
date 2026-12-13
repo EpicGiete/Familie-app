@@ -1,6 +1,6 @@
 import { asc, desc, eq } from "drizzle-orm";
 import { db } from "@/db";
-import { shoppingHistory, shoppingItems, users } from "@/db/schema";
+import { shoppingHistory, shoppingItems, stores, users } from "@/db/schema";
 import { requireAccess } from "@/lib/auth";
 import { hasAccess } from "@/lib/permissions";
 import { LiveRefresh } from "@/components/live-refresh";
@@ -17,17 +17,26 @@ export default async function ShoppingPage() {
       name: shoppingItems.name,
       quantity: shoppingItems.quantity,
       category: shoppingItems.category,
+      storeId: shoppingItems.storeId,
+      store: stores.name,
       checked: shoppingItems.checked,
       addedBy: users.name,
     })
     .from(shoppingItems)
     .leftJoin(users, eq(users.id, shoppingItems.addedBy))
+    .leftJoin(stores, eq(stores.id, shoppingItems.storeId))
     .orderBy(asc(shoppingItems.checked), asc(shoppingItems.createdAt));
   const history = await db
     .select({ name: shoppingHistory.name })
     .from(shoppingHistory)
     .orderBy(desc(shoppingHistory.timesAdded), desc(shoppingHistory.lastAddedAt))
     .limit(200);
+
+  const shopStores = await db
+    .select({ id: stores.id, name: stores.name })
+    .from(stores)
+    .where(eq(stores.forShopping, true))
+    .orderBy(asc(stores.sort), asc(stores.name));
 
   return (
     <div className="space-y-6">
@@ -39,6 +48,7 @@ export default async function ShoppingPage() {
       <ShoppingList
         items={items}
         history={history.map((h) => h.name)}
+        stores={shopStores}
         canWrite={hasAccess(user.permissions, "shopping", "write")}
       />
     </div>

@@ -31,7 +31,8 @@ export async function runStartupTasks() {
       .values(DEFAULT_CATEGORIES.map((c, i) => ({ ...c, sort: i * 10 })))
       .onConflictDoNothing();
     for (const [name, key, categoryId] of DEFAULT_STORES) {
-      const [store] = await db.insert(stores).values({ name, key, categoryId }).onConflictDoNothing().returning();
+      const forShopping = categoryId === "boodschappen" || ["kruidvat", "action", "hema", "apotheek"].includes(key);
+      const [store] = await db.insert(stores).values({ name, key, categoryId, forShopping }).onConflictDoNothing().returning();
       if (store) await db.insert(categoryRules).values({ pattern: key, categoryId, storeId: store.id }).onConflictDoNothing();
     }
     console.log("[startup] database klaar");

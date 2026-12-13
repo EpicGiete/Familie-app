@@ -29,6 +29,13 @@
       "when": 1797168756361,
       "tag": "0003_bankkoppeling",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797169707246,
+      "tag": "0004_winkels",
+      "breakpoints": true
     }
   ]
 }
