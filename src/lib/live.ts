@@ -3,7 +3,7 @@ import postgres from "postgres";
 import { db } from "@/db";
 import { sql } from "drizzle-orm";
 
-export type LiveTopic = "calendar" | "shopping";
+export type LiveTopic = "calendar" | "shopping" | "home";
 const CHANNEL = "familie_live";
 
 /** Laat alle open schermen weten dat er iets veranderde. */

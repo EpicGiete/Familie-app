@@ -69,6 +69,34 @@ Calendar API.
   - Lokaal: `docker compose --profile lokaal up -d`, dan `docker compose exec ollama ollama pull qwen2.5vl:7b`
     en `RECEIPT_PROVIDER=ollama` in `.env`. Vraagt een stevige server, liefst met GPU.
 
+## Huis, domotica en muurscherm
+
+De app praat niet rechtstreeks met elk toestel, maar met **Home Assistant** als centrale hub. Home Assistant heeft
+officiële integraties voor alles wat in het nieuwe huis komt:
+
+- **Qbus**: integratie *Qbus* (sinds Home Assistant 2025.2). Vraagt de Qbus MQTT-gateway en een MQTT-broker
+  (bv. de Mosquitto add-on). Lichten, dimmers, rolluiken, thermostaten en scènes verschijnen dan vanzelf.
+- **Sonos**: integratie *Sonos*, wordt meestal automatisch gevonden.
+- **EMS / energie**: de integratie van jullie omvormer en thuisbatterij, plus de digitale meter (P1-poort).
+
+Zolang Home Assistant er nog niet is, draait er een **voorbeeldhuis (simulator)** zodat je alles kan uitproberen.
+
+Overschakelen naar Home Assistant:
+
+1. Maak in Home Assistant onder *Profiel → Beveiliging* een *Long-lived access token* aan.
+2. Vul in `.env` in: `HA_URL=http://<ip-van-home-assistant>:8123` en `HA_TOKEN=<token>`, en herstart de app.
+3. Ga naar *Instellingen → Huis en muurscherm*: kies welke sensoren de energiekaart voeden, geef toestellen een
+   eigen naam of ruimte, verberg wat niet nodig is en duid de favorieten voor het muurscherm aan.
+
+Ruimtes komen uit de *Areas* van Home Assistant. Wie mag bedienen bepaal je met het recht *Huis* (lezen of schrijven)
+bij *Instellingen → Toegangsrechten*.
+
+**Muurscherm**: open `/muur` in Chrome op het scherm aan de muur (F11 of kioskmodus:
+`chrome --kiosk http://<server>:4000/muur`). Je ziet klok, weer, de agenda van vandaag en morgen, de
+boodschappenlijst, energie, scènes en favoriete toestellen. Het scherm blijft aan zolang de pagina open staat.
+Tip: maak een apart account voor het muurscherm met enkel de rechten die het nodig heeft. Het weerbericht
+(Open-Meteo, gratis) zet je aan door de coördinaten van het huis in te vullen bij *Instellingen → Huis en muurscherm*.
+
 ## Techniek
 
 - Next.js (App Router, TypeScript) met Tailwind CSS
@@ -81,4 +109,4 @@ Calendar API.
 1. **Basis**: login, rollen, instellingen, Docker ✅
 2. **Agenda en boodschappen**: gedeelde agenda met Google Agenda-koppeling, boodschappenlijst, live bijwerken ✅
 3. **Financiën**: CSV-import, automatische bankkoppeling (Enable Banking), kasticketten scannen, overzicht per categorie en winkel ✅
-4. Muurscherm en koppeling met Qbus, EMS en Sonos
+4. **Huis en muurscherm**: koppeling met Qbus, Sonos en energie via Home Assistant (met simulator tot de verhuis), muurscherm ✅
