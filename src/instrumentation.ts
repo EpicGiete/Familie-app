@@ -17,4 +17,10 @@ export async function register() {
   };
   setTimeout(run, 10_000);
   setInterval(run, 15 * 60_000);
+
+  // Bankverrichtingen via Enable Banking: 4 keer per dag (de limiet die banken toelaten zonder dat je zelf aanmeldt).
+  const { syncAllConnections } = await import("./lib/enable-banking");
+  const bank = () => syncAllConnections().catch((err) => console.error("[bank] bijwerken mislukt", err));
+  setTimeout(bank, 60_000);
+  setInterval(bank, 6 * 60 * 60_000);
 }

@@ -51,6 +51,24 @@ Via **Agenda → Google Agenda**:
 Een volledige tweerichtingskoppeling (afspraken in Google aanmaken vanuit de app) kan later met de Google
 Calendar API.
 
+## Financiën
+
+- **CSV-import**: download in Easy Banking Web een CSV en upload die via *Financiën → Bankafschrift importeren*.
+  Dubbele verrichtingen worden herkend, dus overlappende periodes mogen.
+- **Automatische bankkoppeling** via [Enable Banking](https://enablebanking.com) (gratis voor je eigen rekeningen):
+  1. Maak een account aan, en een applicatie in de omgeving *Production* met redirect URL
+     `<PUBLIC_URL>/api/bank/callback` (lokaal: `http://localhost:4000/api/bank/callback`).
+  2. Koppel je rekeningen in het Control Panel ("Activate by linking accounts").
+  3. Bewaar het gedownloade .pem-bestand als `secrets/enablebanking.pem`, voer `chmod 644 secrets/enablebanking.pem`
+     uit en vul `ENABLEBANKING_APP_ID` in `.env` in.
+  4. Herstart en klik in *Financiën → Bankkoppeling* op *Verbinden*. Bevestig met itsme.
+  De app haalt daarna 4 keer per dag de nieuwe verrichtingen op. Om de paar maanden vraagt de bank opnieuw toestemming.
+- **Kasticketten**: neem in de boodschappenlijst een foto. De app leest winkel, datum, producten en totaal, vinkt de
+  gekochte producten af en koppelt het ticket later aan de bankbetaling (zelfde bedrag, tot 5 dagen na aankoop).
+  - Standaard via de Claude API: zet `ANTHROPIC_API_KEY` in `.env` (maak een sleutel op console.anthropic.com).
+  - Lokaal: `docker compose --profile lokaal up -d`, dan `docker compose exec ollama ollama pull qwen2.5vl:7b`
+    en `RECEIPT_PROVIDER=ollama` in `.env`. Vraagt een stevige server, liefst met GPU.
+
 ## Techniek
 
 - Next.js (App Router, TypeScript) met Tailwind CSS
@@ -62,5 +80,5 @@ Calendar API.
 
 1. **Basis**: login, rollen, instellingen, Docker ✅
 2. **Agenda en boodschappen**: gedeelde agenda met Google Agenda-koppeling, boodschappenlijst, live bijwerken ✅
-3. Gezinsfinanciën (import van bankafschriften, budgetten)
+3. **Financiën**: CSV-import, automatische bankkoppeling (Enable Banking), kasticketten scannen, overzicht per categorie en winkel ✅
 4. Muurscherm en koppeling met Qbus, EMS en Sonos

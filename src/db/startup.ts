@@ -2,7 +2,8 @@ import path from "node:path";
 import postgres from "postgres";
 import { drizzle } from "drizzle-orm/postgres-js";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
-import { rolePermissions } from "./schema";
+import { categoryRules, financeCategories, rolePermissions, stores } from "./schema";
+import { DEFAULT_CATEGORIES, DEFAULT_STORES } from "../lib/finance-defaults";
 import { DEFAULT_PERMISSIONS } from "../lib/modules";
 
 export async function runStartupTasks() {
@@ -23,6 +24,16 @@ export async function runStartupTasks() {
       })),
     );
     await db.insert(rolePermissions).values(rows).onConflictDoNothing();
+
+    // Financiën: standaardcategorieën, bekende winkels en hun regels (alleen als ze nog niet bestaan).
+    await db
+      .insert(financeCategories)
+      .values(DEFAULT_CATEGORIES.map((c, i) => ({ ...c, sort: i * 10 })))
+      .onConflictDoNothing();
+    for (const [name, key, categoryId] of DEFAULT_STORES) {
+      const [store] = await db.insert(stores).values({ name, key, categoryId }).onConflictDoNothing().returning();
+      if (store) await db.insert(categoryRules).values({ pattern: key, categoryId, storeId: store.id }).onConflictDoNothing();
+    }
     console.log("[startup] database klaar");
   } finally {
     await sql.end();

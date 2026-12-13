@@ -5,6 +5,7 @@ import { requireAccess } from "@/lib/auth";
 import { hasAccess } from "@/lib/permissions";
 import { LiveRefresh } from "@/components/live-refresh";
 import { ShoppingList } from "@/components/shopping/shopping-list";
+import { ReceiptCapture } from "@/components/receipt-capture";
 
 export const metadata = { title: "Boodschappen" };
 
@@ -31,7 +32,10 @@ export default async function ShoppingPage() {
   return (
     <div className="space-y-6">
       <LiveRefresh topics={["shopping"]} />
-      <h1 className="text-2xl font-semibold">Boodschappen</h1>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <h1 className="text-2xl font-semibold">Boodschappen</h1>
+        {hasAccess(user.permissions, "shopping", "write") && <ReceiptCapture />}
+      </div>
       <ShoppingList
         items={items}
         history={history.map((h) => h.name)}

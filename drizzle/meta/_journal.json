@@ -15,6 +15,20 @@
       "when": 1797083525104,
       "tag": "0001_agenda_boodschappen",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797168354891,
+      "tag": "0002_financien",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797168756361,
+      "tag": "0003_bankkoppeling",
+      "breakpoints": true
     }
   ]
 }
