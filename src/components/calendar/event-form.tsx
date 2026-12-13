@@ -54,7 +54,7 @@ export function EventForm({ values, people }: { values: EventFormValues; people:
               <label
                 key={p.id}
                 className="flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1"
-                style={on ? { background: p.color, borderColor: p.color, color: "white" } : { borderColor: "#e2e8f0" }}
+                style={on ? { background: p.color, borderColor: p.color, color: "white" } : { borderColor: "var(--color-slate-200)" }}
               >
                 <input
                   type="checkbox"
@@ -64,7 +64,7 @@ export function EventForm({ values, people }: { values: EventFormValues; people:
                   onChange={() => setSelected(on ? selected.filter((x) => x !== p.id) : [...selected, p.id])}
                   className="sr-only"
                 />
-                <span className="h-3 w-3 rounded-full border border-white" style={{ background: p.color }} />
+                <span className="h-3 w-3 rounded-full border border-snow" style={{ background: p.color }} />
                 {p.name}
               </label>
             );

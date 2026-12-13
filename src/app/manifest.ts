@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Alles van ons gezin op één plek",
     start_url: "/",
     display: "standalone",
-    background_color: "#f8fafc",
-    theme_color: "#4f46e5",
+    background_color: "#F3EFE8",
+    theme_color: "#F3EFE8",
     lang: "nl-BE",
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },

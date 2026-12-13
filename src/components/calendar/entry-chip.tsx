@@ -18,7 +18,7 @@ export function EntryLine({ entry, showLink }: { entry: CalendarEntry; showLink:
             <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-indigo-700">Hele gezin</span>
           )}
           {entry.members.map((m) => (
-            <span key={m.id} className="rounded-full px-2 py-0.5 text-white" style={{ background: m.color }}>
+            <span key={m.id} className="rounded-full px-2 py-0.5 text-snow" style={{ background: m.color }}>
               {m.name}
             </span>
           ))}

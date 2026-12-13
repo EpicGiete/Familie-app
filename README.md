@@ -97,6 +97,25 @@ boodschappenlijst, energie, scènes en favoriete toestellen. Het scherm blijft a
 Tip: maak een apart account voor het muurscherm met enkel de rechten die het nodig heeft. Het weerbericht
 (Open-Meteo, gratis) zet je aan door de coördinaten van het huis in te vullen bij *Instellingen → Huis en muurscherm*.
 
+## Thema's
+
+Vier thema's, te kiezen per account in **Instellingen › Weergave**:
+
+- **Landelijk Noord** (standaard licht): linnen, Turner Oak, recupsteen en zwarte Brugse pannen
+- **Brugse Avond** (standaard donker): donker als het pannendak, met warm eikenhout
+- **Fjord**: koel Scandinavisch, kalkwit en blauwgrijs
+- **Boomgaard**: speels voor de kinderen, ronde vormen, appelgroen en oker
+
+Per account kies je hoe het thema wisselt: **met de zon mee** (licht overdag, donker na zonsondergang, berekend met
+de coördinaten van het huis uit *Instellingen → Huis en muurscherm*), **zoals je gsm of pc** (lichte of donkere modus
+van het toestel), of **altijd hetzelfde thema**. Ouders kunnen dit ook voor andere accounts instellen, bv. het account
+van het muurscherm.
+
+Voor ontwikkelaars: de kleuren zijn design tokens (`--tk-*`) per `[data-theme]` in `src/app/globals.css`. De bestaande
+Tailwind-klassen wijzen naar die tokens (`slate-*` = neutraal, `indigo-*` = hoofdkleur, `white` = oppervlak). Gebruik
+`text-on-primary` op een vlak in de hoofdkleur en `text-snow` voor tekst die altijd wit blijft. Een nieuw thema = één
+blok in `globals.css` plus een regel in `src/lib/themes.ts`.
+
 ## Techniek
 
 - Next.js (App Router, TypeScript) met Tailwind CSS

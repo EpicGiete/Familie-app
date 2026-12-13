@@ -103,7 +103,7 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
               >
                 <div
                   className={`mb-1 flex h-6 w-6 items-center justify-center rounded-full text-xs ${
-                    day === today ? "bg-indigo-600 font-semibold text-white" : ""
+                    day === today ? "bg-indigo-600 font-semibold text-on-primary" : ""
                   }`}
                 >
                   {Number(day.slice(8))}
@@ -116,7 +116,7 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
                 </div>
                 <div className="hidden space-y-0.5 md:block">
                   {list.slice(0, 3).map((e) => (
-                    <div key={e.id} className="truncate rounded px-1 text-xs text-white" style={{ background: e.color }}>
+                    <div key={e.id} className="truncate rounded px-1 text-xs text-snow" style={{ background: e.color }}>
                       {e.title}
                     </div>
                   ))}

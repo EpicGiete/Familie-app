@@ -77,11 +77,11 @@ export default async function FinancePage({ searchParams }: { searchParams: Prom
       <div className="grid gap-6 md:grid-cols-2">
         <section className="card">
           <h2 className="mb-4 font-semibold">Uitgaven per categorie</h2>
-          <Bars slices={s.byCategory} total={s.expenses} color="#4f46e5" format={(c) => euro(c)} />
+          <Bars slices={s.byCategory} total={s.expenses} color="var(--color-indigo-600)" format={(c) => euro(c)} />
         </section>
         <section className="card">
           <h2 className="mb-4 font-semibold">Uitgaven per winkel</h2>
-          <Bars slices={s.byStore} total={s.byStore.reduce((a, b) => a + b.cents, 0)} color="#0ea5e9" format={(c) => euro(c)} />
+          <Bars slices={s.byStore} total={s.byStore.reduce((a, b) => a + b.cents, 0)} color="var(--color-sky-500)" format={(c) => euro(c)} />
           {s.looseReceipts > 0 && (
             <p className="mt-3 text-xs text-slate-500">
               Inclusief {s.looseReceipts} kasticket(ten) zonder bankverrichting, bijvoorbeeld cash betaald.

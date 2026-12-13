@@ -38,6 +38,16 @@ export default async function SettingsPage() {
           </Link>
         </div>
       )}
+      <Link href="/instellingen/weergave" className="card flex items-center justify-between gap-4 hover:border-indigo-300">
+        <div>
+          <div className="text-2xl">🎨</div>
+          <div className="mt-2 font-medium">Weergave</div>
+          <p className="text-sm text-slate-500">
+            {canManage ? "Thema per account: licht, donker, met de zon mee of zoals je toestel" : "Kies je thema: licht, donker, met de zon mee of zoals je toestel"}
+          </p>
+        </div>
+        <span className="text-slate-400" aria-hidden="true">›</span>
+      </Link>
       <section className="card space-y-4">
         <div>
           <h2 className="text-lg font-semibold">Mijn account</h2>
