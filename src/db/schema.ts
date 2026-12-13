@@ -250,6 +250,24 @@ export const receiptLines = pgTable("receipt_lines", {
   matchedItem: text("matched_item"),
 });
 
+// ---------- Huis & domotica ----------
+
+// Instellingen per toestel: naam, kamer, zichtbaarheid. Het toestel zelf leeft in Home Assistant of de simulator.
+export const homeDevices = pgTable("home_devices", {
+  id: text("id").primaryKey(), // bv. "light.woonkamer" (Home Assistant entity_id)
+  name: text("name"),
+  room: text("room"),
+  hidden: boolean("hidden").notNull().default(false),
+  favorite: boolean("favorite").notNull().default(false), // tonen op het muurscherm
+  sort: integer("sort").notNull().default(100),
+});
+
+// Vrije instellingen, bv. welke sensoren de energiestromen meten.
+export const homeSettings = pgTable("home_settings", {
+  key: text("key").primaryKey(),
+  value: jsonb("value").notNull(),
+});
+
 export type User = typeof users.$inferSelect;
 export type Role = (typeof roleEnum.enumValues)[number];
 export type AccessLevel = (typeof accessLevelEnum.enumValues)[number];

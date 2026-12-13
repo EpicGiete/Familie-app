@@ -23,6 +23,9 @@ services:
       ENABLEBANKING_APP_ID: ${ENABLEBANKING_APP_ID:-}
       ENABLEBANKING_KEY_FILE: /run/secrets-familie/enablebanking.pem
       ENABLEBANKING_BANK: ${ENABLEBANKING_BANK:-BNP Paribas Fortis}
+      HA_URL: ${HA_URL:-}
+      HA_TOKEN: ${HA_TOKEN:-}
+      HOME_PROVIDER: ${HOME_PROVIDER:-}
     volumes:
       # Foto's van kasticketten
       - app-data:/app/data

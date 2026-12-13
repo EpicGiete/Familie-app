@@ -31,6 +31,11 @@ export default async function SettingsPage() {
             <div className="mt-2 font-medium">Winkels</div>
             <p className="text-sm text-slate-500">Winkels voor de boodschappenlijst en de financiën</p>
           </Link>
+          <Link href="/instellingen/huis" className="card hover:border-indigo-300">
+            <div className="text-2xl">🏠</div>
+            <div className="mt-2 font-medium">Huis en muurscherm</div>
+            <p className="text-sm text-slate-500">Domotica-koppeling, toestellen, energie en weerbericht</p>
+          </Link>
         </div>
       )}
       <section className="card space-y-4">
