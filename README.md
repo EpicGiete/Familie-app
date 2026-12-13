@@ -39,11 +39,11 @@ npm run dev               # http://localhost:4000, DATABASE_URL uit .env
 Na een wijziging in `src/db/schema.ts`: `npm run db:generate`. Migraties lopen automatisch bij het
 opstarten van de app.
 
-## Google Agenda
+## Google Agenda en Outlook / Office 365
 
-Via **Agenda → Google Agenda**:
+Via **Agenda → Agenda's koppelen**:
 
-- **Google Agenda tonen in de app**: een ouder plakt het *geheime adres in iCal-indeling* van een Google-agenda.
+- **Google- of Outlook-agenda tonen in de app**: een ouder plakt het iCal-adres (Google: *geheim adres in iCal-indeling*; Outlook: *Instellingen → Agenda → Gedeelde agenda's → Een agenda publiceren*, de ICS-link).
   De app haalt die afspraken elk kwartier op (alleen lezen).
 - **Gezinsagenda tonen in Google Agenda**: elke gebruiker maakt een persoonlijk adres en voegt dat in Google
   Agenda toe via *Andere agenda's → Via URL*. Dat werkt pas als de app via internet bereikbaar is.

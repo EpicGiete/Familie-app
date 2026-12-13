@@ -16,7 +16,7 @@ import {
   syncCalendarNow,
 } from "@/app/actions/calendar";
 
-export const metadata = { title: "Google Agenda koppelen" };
+export const metadata = { title: "Agenda's koppelen" };
 
 const fmt = new Intl.DateTimeFormat("nl-BE", { timeZone: "Europe/Brussels", dateStyle: "short", timeStyle: "short" });
 
@@ -38,13 +38,14 @@ export default async function LinksPage() {
       <Link href="/agenda" className="text-sm text-indigo-600">
         ‹ Terug naar de agenda
       </Link>
-      <h1 className="text-2xl font-semibold">Google Agenda koppelen</h1>
+      <h1 className="text-2xl font-semibold">Agenda&apos;s koppelen</h1>
+      <p className="text-slate-600">Werkt met Google Agenda en Outlook / Office 365 (en elke andere agenda met een iCal-adres).</p>
 
       <section className="card space-y-4">
         <div>
-          <h2 className="text-lg font-semibold">1. Google Agenda tonen in de gezinsagenda</h2>
+          <h2 className="text-lg font-semibold">1. Google- of Outlook-agenda tonen in de gezinsagenda</h2>
           <p className="text-sm text-slate-600">
-            De afspraken worden elk kwartier opgehaald en zijn hier alleen te lezen. Je wijzigt ze in Google Agenda zelf.
+            De afspraken worden elk kwartier opgehaald en zijn hier alleen te lezen. Je wijzigt ze in Google of Outlook zelf.
           </p>
         </div>
         {cals.length > 0 && (
@@ -82,17 +83,30 @@ export default async function LinksPage() {
         {canManage ? (
           <>
             <details className="rounded-xl bg-slate-50 p-3 text-sm text-slate-700">
-              <summary className="cursor-pointer font-medium">Waar vind ik het iCal-adres?</summary>
+              <summary className="cursor-pointer font-medium">Waar vind ik het iCal-adres in Google Agenda?</summary>
               <ol className="mt-2 list-decimal space-y-1 pl-5">
                 <li>Open Google Agenda op een computer (calendar.google.com).</li>
                 <li>Klik links bij &quot;Mijn agenda&apos;s&quot; op de drie puntjes naast de agenda en kies &quot;Instellingen en delen&quot;.</li>
                 <li>Scrol naar &quot;Agenda integreren&quot; en kopieer het &quot;Geheime adres in iCal-indeling&quot;.</li>
-                <li>Plak het hieronder. Deel dat adres met niemand anders.</li>
               </ol>
             </details>
+            <details className="rounded-xl bg-slate-50 p-3 text-sm text-slate-700">
+              <summary className="cursor-pointer font-medium">Waar vind ik het iCal-adres in Outlook / Office 365?</summary>
+              <ol className="mt-2 list-decimal space-y-1 pl-5">
+                <li>Open Outlook op het web (outlook.office.com of outlook.live.com) en ga naar de agenda.</li>
+                <li>Klik op het tandwiel (Instellingen) → Agenda → Gedeelde agenda&apos;s.</li>
+                <li>Kies bij &quot;Een agenda publiceren&quot; de agenda en &quot;Kan alle details weergeven&quot;, en klik op Publiceren.</li>
+                <li>Kopieer de <strong>ICS</strong>-link (niet de HTML-link).</li>
+              </ol>
+              <p className="mt-2">
+                Zie je &quot;Een agenda publiceren&quot; niet bij je werkaccount? Dan heeft je IT-beheerder dat uitgeschakeld. Vraag het hen, of
+                laat het weten: dan bouwen we een koppeling via Microsoft-aanmelding.
+              </p>
+            </details>
+            <p className="text-xs text-slate-500">Deel het iCal-adres met niemand anders: wie het heeft, kan je agenda lezen.</p>
             <ActionForm action={addExternalCalendar} submitLabel="Agenda koppelen" className="grid gap-4 md:grid-cols-2">
               <Field label="Naam">
-                <input className="input" name="name" placeholder="Bv. Werk Guillaume" required />
+                <input className="input" name="name" placeholder="Bv. Werk Guillaume (Outlook)" required />
               </Field>
               <Field label="Van wie is deze agenda?">
                 <select className="input" name="ownerId" defaultValue={me.id}>
@@ -105,7 +119,7 @@ export default async function LinksPage() {
                 </select>
               </Field>
               <Field label="Geheim iCal-adres">
-                <input className="input" name="url" placeholder="https://calendar.google.com/calendar/ical/…/basic.ics" required />
+                <input className="input" name="url" placeholder="https://calendar.google.com/… of https://outlook.office365.com/owa/calendar/…/calendar.ics" required />
               </Field>
               <Field label="Kleur">
                 <input className="h-10 w-16 rounded border border-slate-300" name="color" type="color" defaultValue="#64748b" />
@@ -119,21 +133,34 @@ export default async function LinksPage() {
 
       <section className="card space-y-4">
         <div>
-          <h2 className="text-lg font-semibold">2. De gezinsagenda tonen in je eigen Google Agenda</h2>
+          <h2 className="text-lg font-semibold">2. De gezinsagenda tonen in je eigen Google- of Outlook-agenda</h2>
           <p className="text-sm text-slate-600">
-            Met je persoonlijke adres zie je de gezinsafspraken ook in Google Agenda op je telefoon. Google haalt het
-            adres zelf op, dus dit werkt pas als de app via internet bereikbaar is (op de homeserver), niet op localhost.
-            Google werkt zo&apos;n agenda een paar keer per dag bij.
+            Met je persoonlijke adres zie je de gezinsafspraken ook in Google Agenda of Outlook op je telefoon. Google en
+            Microsoft halen het adres zelf op, dus dit werkt pas als de app via internet bereikbaar is (op de homeserver),
+            niet op localhost. Ze werken zo&apos;n agenda een paar keer per dag bij.
           </p>
         </div>
         {feedUrl ? (
           <>
             <CopyField value={feedUrl} />
-            <ol className="list-decimal space-y-1 pl-5 text-sm text-slate-700">
-              <li>Open Google Agenda op een computer.</li>
-              <li>Klik links naast &quot;Andere agenda&apos;s&quot; op + en kies &quot;Via URL&quot;.</li>
-              <li>Plak het adres hierboven en klik op &quot;Agenda toevoegen&quot;.</li>
-            </ol>
+            <div className="grid gap-4 text-sm text-slate-700 sm:grid-cols-2">
+              <div>
+                <div className="font-medium">Google Agenda</div>
+                <ol className="list-decimal space-y-1 pl-5">
+                  <li>Open Google Agenda op een computer.</li>
+                  <li>Klik links naast &quot;Andere agenda&apos;s&quot; op + en kies &quot;Via URL&quot;.</li>
+                  <li>Plak het adres en klik op &quot;Agenda toevoegen&quot;.</li>
+                </ol>
+              </div>
+              <div>
+                <div className="font-medium">Outlook / Office 365</div>
+                <ol className="list-decimal space-y-1 pl-5">
+                  <li>Open de agenda in Outlook op het web.</li>
+                  <li>Klik op &quot;Agenda toevoegen&quot; → &quot;Abonneren via internet&quot;.</li>
+                  <li>Plak het adres, geef het een naam en klik op Importeren.</li>
+                </ol>
+              </div>
+            </div>
             <form action={revokeFeedToken}>
               <button className="text-sm text-red-600 hover:underline">Adres intrekken</button>
             </form>

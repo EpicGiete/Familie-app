@@ -58,7 +58,7 @@ export default async function AgendaPage({ searchParams }: { searchParams: Promi
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="mr-auto text-2xl font-semibold">Agenda</h1>
         <Link href="/agenda/koppelingen" className="btn-secondary text-sm">
-          🔗 Google Agenda
+          🔗 Agenda&apos;s koppelen
         </Link>
         {canWrite && (
           <Link href={`/agenda/nieuw?dag=${selected}`} className="btn-primary">
