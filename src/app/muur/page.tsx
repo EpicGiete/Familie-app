@@ -23,17 +23,17 @@ const dayName = (day: string) =>
 function Agenda({ title, entries }: { title: string; entries: CalendarEntry[] }) {
   return (
     <div>
-      <h2 className="mb-2 text-sm font-semibold uppercase tracking-wider text-slate-400">{title}</h2>
+      <h2 className="mb-2 text-sm font-semibold uppercase tracking-wider text-slate-500">{title}</h2>
       {entries.length === 0 ? (
         <p className="text-lg text-slate-500">Niets gepland</p>
       ) : (
         <ul className="space-y-2">
           {entries.map((e) => (
-            <li key={e.id} className="flex items-start gap-3 rounded-xl bg-slate-800/70 px-4 py-3">
+            <li key={e.id} className="flex items-start gap-3 rounded-xl bg-white px-4 py-3">
               <span className="mt-2 h-3 w-3 shrink-0 rounded-full" style={{ background: e.members[0]?.color ?? e.color }} />
               <div className="min-w-0">
                 <div className="truncate text-xl font-medium">{e.title}</div>
-                <div className="text-slate-400">
+                <div className="text-slate-500">
                   {e.allDay ? "Hele dag" : `${formatTime(e.start)} – ${formatTime(e.end)}`}
                   {e.members.length > 0 && ` · ${e.members.map((m) => m.name).join(", ")}`}
                 </div>
@@ -71,7 +71,7 @@ export default async function WallPage() {
   const MAX_ITEMS = 16;
 
   return (
-    <div className="min-h-dvh bg-slate-900 p-6 text-white lg:p-8">
+    <div className="min-h-dvh bg-slate-50 p-6 text-slate-900 lg:p-8">
       <LiveRefresh topics={["calendar", "shopping"]} />
       <div className="mx-auto grid max-w-[1800px] gap-6 lg:grid-cols-[1.1fr_1fr_1.2fr]">
         <div className="space-y-6">
@@ -82,19 +82,19 @@ export default async function WallPage() {
                 <div className="text-5xl">
                   {weatherInfo(weather.now.code).icon} <span className="font-light tabular-nums">{weather.now.temp}°</span>
                 </div>
-                <div className="text-slate-400">
+                <div className="text-slate-500">
                   {weather.place ? `${weather.place} · ` : ""}
                   {weatherInfo(weather.now.code).label}
                 </div>
-                <div className="mt-2 flex justify-end gap-4 text-sm text-slate-300">
+                <div className="mt-2 flex justify-end gap-4 text-sm text-slate-600">
                   {weather.days.map((d, i) => (
                     <div key={d.date} className="text-center">
-                      <div className="text-slate-400">{i === 0 ? "Vandaag" : dayName(d.date)}</div>
+                      <div className="text-slate-500">{i === 0 ? "Vandaag" : dayName(d.date)}</div>
                       <div className="text-xl">{weatherInfo(d.code).icon}</div>
                       <div className="tabular-nums">
                         {d.max}° / {d.min}°
                       </div>
-                      {d.rain >= 30 && <div className="text-sky-300">💧 {d.rain}%</div>}
+                      {d.rain >= 30 && <div className="text-sky-700">💧 {d.rain}%</div>}
                     </div>
                   ))}
                 </div>
@@ -111,21 +111,21 @@ export default async function WallPage() {
 
         {can("shopping") && (
           <div>
-            <h2 className="mb-2 text-sm font-semibold uppercase tracking-wider text-slate-400">Boodschappen ({items.length})</h2>
+            <h2 className="mb-2 text-sm font-semibold uppercase tracking-wider text-slate-500">Boodschappen ({items.length})</h2>
             {items.length === 0 ? (
               <p className="text-lg text-slate-500">De lijst is leeg 🎉</p>
             ) : (
               <ul className="space-y-1.5">
                 {items.slice(0, MAX_ITEMS).map((i) => (
-                  <li key={i.id} className="flex items-baseline justify-between gap-3 rounded-lg bg-slate-800/70 px-4 py-2 text-xl">
+                  <li key={i.id} className="flex items-baseline justify-between gap-3 rounded-lg bg-white px-4 py-2 text-xl">
                     <span className="truncate">
                       {i.name}
-                      {i.quantity && <span className="text-slate-400"> · {i.quantity}</span>}
+                      {i.quantity && <span className="text-slate-500"> · {i.quantity}</span>}
                     </span>
-                    {i.store && <span className="shrink-0 text-sm text-slate-400">{i.store}</span>}
+                    {i.store && <span className="shrink-0 text-sm text-slate-500">{i.store}</span>}
                   </li>
                 ))}
-                {items.length > MAX_ITEMS && <li className="px-4 text-slate-400">+ {items.length - MAX_ITEMS} meer</li>}
+                {items.length > MAX_ITEMS && <li className="px-4 text-slate-500">+ {items.length - MAX_ITEMS} meer</li>}
               </ul>
             )}
           </div>
@@ -135,7 +135,7 @@ export default async function WallPage() {
           {home && <WallHome initial={home} canWrite={hasAccess(user.permissions, "home", "write")} />}
           <div className="flex justify-end gap-2 pt-2">
             <WallControls />
-            <Link href="/" className="rounded-full border border-slate-600 px-3 py-1 text-sm text-slate-300 hover:bg-slate-800">
+            <Link href="/" className="rounded-full border border-slate-300 px-3 py-1 text-sm text-slate-600 hover:bg-white">
               Naar de app
             </Link>
           </div>

@@ -53,6 +53,21 @@ export const rolePermissions = pgTable(
   (t) => [primaryKey({ columns: [t.role, t.module] })],
 );
 
+// ---------- Weergave ----------
+
+// Themakeuze per account. Geen rij = standaardwaarden (zie src/lib/themes.ts).
+export const userPreferences = pgTable("user_preferences", {
+  userId: uuid("user_id")
+    .primaryKey()
+    .references(() => users.id, { onDelete: "cascade" }),
+  // sun = met de zon mee, system = zoals het toestel, fixed = altijd hetzelfde thema
+  themeMode: text("theme_mode").notNull().default("sun"),
+  themeLight: text("theme_light").notNull().default("landelijk-noord"),
+  themeDark: text("theme_dark").notNull().default("brugse-avond"),
+  themeFixed: text("theme_fixed").notNull().default("landelijk-noord"),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 // ---------- Agenda ----------
 
 export const events = pgTable(

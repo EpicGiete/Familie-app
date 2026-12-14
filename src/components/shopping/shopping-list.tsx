@@ -165,7 +165,7 @@ export function ShoppingList({ items, history, stores, canWrite }: Props) {
                 aria-selected={filter === f.id}
                 onClick={() => setFilter(f.id)}
                 className={`rounded-full px-3 py-1 text-sm ${
-                  filter === f.id ? "bg-indigo-600 text-white" : "border border-slate-200 bg-white text-slate-700 hover:border-indigo-300"
+                  filter === f.id ? "bg-indigo-600 text-on-primary" : "border border-slate-200 bg-white text-slate-700 hover:border-indigo-300"
                 }`}
               >
                 {f.name} <span className="opacity-70">{f.n}</span>
@@ -265,7 +265,7 @@ function Row({
         disabled={!canWrite}
         aria-label={item.checked ? `${item.name} terugzetten` : `${item.name} afvinken`}
         className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 ${
-          item.checked ? "border-green-500 bg-green-500 text-white" : "border-slate-300"
+          item.checked ? "border-green-500 bg-green-500 text-snow" : "border-slate-300"
         }`}
       >
         {item.checked && "✓"}

@@ -33,7 +33,7 @@ export function WallClock() {
       <div className="text-7xl font-light tabular-nums tracking-tight lg:text-8xl" suppressHydrationWarning>
         {now ? timeFmt.format(now) : "--:--"}
       </div>
-      <div className="mt-1 text-2xl text-slate-300 first-letter:uppercase" suppressHydrationWarning>
+      <div className="mt-1 text-2xl text-slate-600 first-letter:uppercase" suppressHydrationWarning>
         {now ? dateFmt.format(now) : ""}
       </div>
     </div>
@@ -69,7 +69,7 @@ export function WallControls() {
     <button
       type="button"
       onClick={() => document.documentElement.requestFullscreen?.().catch(() => {})}
-      className="rounded-full border border-slate-600 px-3 py-1 text-sm text-slate-300 hover:bg-slate-800"
+      className="rounded-full border border-slate-300 px-3 py-1 text-sm text-slate-600 hover:bg-white"
     >
       ⛶ Volledig scherm
     </button>
