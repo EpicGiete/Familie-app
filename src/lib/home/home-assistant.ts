@@ -33,7 +33,7 @@ const DOMAINS: Record<string, DeviceKind> = {
 };
 const SENSOR_CLASSES = new Set(["power", "energy", "battery", "temperature"]);
 
-const g = globalThis as unknown as { haAreas?: { at: number; map: Record<string, string | null> } };
+const g = globalThis as unknown as { haAreas?: { base: string; at: number; map: Record<string, string | null> } };
 
 export function homeAssistant(baseUrl: string, token: string): HomeProvider {
   const base = baseUrl.replace(/\/+$/, "");
@@ -44,7 +44,7 @@ export function homeAssistant(baseUrl: string, token: string): HomeProvider {
       signal: AbortSignal.timeout(8000),
       cache: "no-store",
     });
-    if (res.status === 401) throw new Error("Home Assistant weigert de toegangssleutel (HA_TOKEN).");
+    if (res.status === 401) throw new Error("Home Assistant weigert de toegangssleutel (token).");
     if (!res.ok) throw new Error(`Home Assistant antwoordde met ${res.status}`);
     const type = res.headers.get("content-type") ?? "";
     return (type.includes("json") ? res.json() : res.text()) as Promise<T>;
@@ -52,16 +52,16 @@ export function homeAssistant(baseUrl: string, token: string): HomeProvider {
 
   /** Ruimtes (areas) zitten niet in /api/states: één keer per 5 minuten opvragen via een template. */
   async function areas() {
-    if (g.haAreas && Date.now() - g.haAreas.at < 5 * 60_000) return g.haAreas.map;
+    if (g.haAreas?.base === base && Date.now() - g.haAreas.at < 5 * 60_000) return g.haAreas.map;
     try {
       const template =
         '{ {%- for s in states -%}"{{ s.entity_id }}":{{ area_name(s.entity_id) | tojson }}{{ "," if not loop.last }}{%- endfor -%} }';
       const raw = await api<string>("/template", { method: "POST", body: JSON.stringify({ template }) });
       const map = JSON.parse(typeof raw === "string" ? raw : JSON.stringify(raw)) as Record<string, string | null>;
-      g.haAreas = { at: Date.now(), map };
+      g.haAreas = { base, at: Date.now(), map };
       return map;
     } catch {
-      return g.haAreas?.map ?? {};
+      return g.haAreas?.base === base ? g.haAreas.map : {};
     }
   }
 
@@ -159,4 +159,27 @@ export function homeAssistant(baseUrl: string, token: string): HomeProvider {
       }
     },
   };
+}
+
+/** Probeert de verbinding: is Home Assistant bereikbaar, aanvaardt het de token, en hoeveel toestellen zien we? */
+export async function testHomeAssistant(baseUrl: string, token: string): Promise<{ ok: true; version: string | null; devices: number } | { ok: false; error: string }> {
+  const base = baseUrl.replace(/\/+$/, "");
+  try {
+    const res = await fetch(`${base}/api/config`, {
+      headers: { Authorization: `Bearer ${token}` },
+      signal: AbortSignal.timeout(8000),
+      cache: "no-store",
+    });
+    if (res.status === 401 || res.status === 403) return { ok: false, error: "Home Assistant is bereikbaar, maar weigert de token. Maak een nieuwe long-lived access token aan." };
+    if (res.status === 404) return { ok: false, error: "Op dit adres draait geen Home Assistant (de API werd niet gevonden)." };
+    if (!res.ok) return { ok: false, error: `Home Assistant antwoordde met ${res.status}.` };
+    const config = (await res.json().catch(() => ({}))) as { version?: string };
+    const devices = await homeAssistant(base, token).list();
+    return { ok: true, version: config.version ?? null, devices: devices.length };
+  } catch (err) {
+    const name = err instanceof Error ? err.name : "";
+    if (name === "TimeoutError" || name === "AbortError") return { ok: false, error: "Geen antwoord binnen 8 seconden. Klopt het adres en staat Home Assistant aan?" };
+    const cause = err instanceof Error && err.cause instanceof Error ? err.cause.message : "";
+    return { ok: false, error: `Home Assistant is niet bereikbaar op ${base}${cause ? ` (${cause})` : ""}.` };
+  }
 }
