@@ -84,8 +84,12 @@ Zolang Home Assistant er nog niet is, draait er een **voorbeeldhuis (simulator)*
 Overschakelen naar Home Assistant:
 
 1. Maak in Home Assistant onder *Profiel → Beveiliging* een *Long-lived access token* aan.
-2. Vul in `.env` in: `HA_URL=http://<ip-van-home-assistant>:8123` en `HA_TOKEN=<token>`, en herstart de app.
-3. Ga naar *Instellingen → Huis en muurscherm*: kies welke sensoren de energiekaart voeden, geef toestellen een
+2. Ga naar *Instellingen → Huis en muurscherm*, vul bij *Home Assistant* het adres in (bv. `http://192.168.1.20:8123`)
+   en plak de token. Met *Verbinding testen* zie je meteen of het lukt; *Testen en opslaan* bewaart enkel als de test
+   slaagt. De token wordt daarna nooit meer getoond. Herstarten is niet nodig.
+   (Alternatief: `HA_URL` en `HA_TOKEN` in `.env`. Wat je in de app opslaat, gaat daarvoor. *Koppeling wissen* valt
+   terug op `.env` of, als die leeg is, op het voorbeeldhuis.)
+3. Kies op dezelfde pagina welke sensoren de energiekaart voeden, geef toestellen een
    eigen naam of ruimte, verberg wat niet nodig is en duid de favorieten voor het muurscherm aan.
 
 Ruimtes komen uit de *Areas* van Home Assistant. Wie mag bedienen bepaal je met het recht *Huis* (lezen of schrijven)

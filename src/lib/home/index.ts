@@ -8,14 +8,24 @@ import type { Command, Device, EnergyMapping, EnergySnapshot, HomeProvider } fro
 
 export type { Command, Device, EnergyMapping, EnergySnapshot } from "./types";
 
-/** Welke bron gebruiken we? Home Assistant zodra HA_URL en HA_TOKEN ingevuld zijn, anders de simulator. */
-export function getProvider(): HomeProvider {
-  const choice = (process.env.HOME_PROVIDER ?? "").toLowerCase();
+/** Adres en token van Home Assistant, zoals een ouder ze instelt bij Instellingen → Huis. */
+export type HaConnection = { url: string; token: string };
+
+/** Waar komen adres en token vandaan? De instellingen in de app gaan voor op HA_URL en HA_TOKEN uit .env. */
+export async function getConnection(): Promise<(HaConnection & { source: "app" | "env" }) | null> {
+  const saved = await getSetting<HaConnection | null>("connection", null);
+  if (saved?.url && saved.token) return { ...saved, source: "app" };
   const url = process.env.HA_URL;
   const token = process.env.HA_TOKEN;
-  if (choice === "simulator") return simulator;
-  if (url && token) return homeAssistant(url, token);
-  return simulator;
+  if (url && token) return { url, token, source: "env" };
+  return null;
+}
+
+/** Welke bron gebruiken we? Home Assistant zodra er een adres en token zijn, anders de simulator. */
+export async function getProvider(): Promise<HomeProvider> {
+  if ((process.env.HOME_PROVIDER ?? "").toLowerCase() === "simulator") return simulator;
+  const conn = await getConnection();
+  return conn ? homeAssistant(conn.url, conn.token) : simulator;
 }
 
 import type { HomeDevice, HomeState } from "./client-types";
@@ -30,13 +40,18 @@ export async function setSetting(key: string, value: unknown) {
   await db.insert(homeSettings).values({ key, value }).onConflictDoUpdate({ target: homeSettings.key, set: { value } });
 }
 
-export async function getEnergyMapping(provider = getProvider()): Promise<EnergyMapping> {
-  return getSetting<EnergyMapping>("energy", provider.defaultEnergyMapping?.() ?? {});
+export async function deleteSetting(key: string) {
+  await db.delete(homeSettings).where(eq(homeSettings.key, key));
+}
+
+export async function getEnergyMapping(provider?: HomeProvider): Promise<EnergyMapping> {
+  const p = provider ?? (await getProvider());
+  return getSetting<EnergyMapping>("energy", p.defaultEnergyMapping?.() ?? {});
 }
 
 /** Alle toestellen, aangevuld met de eigen namen, ruimtes en keuzes uit de instellingen. */
 export async function getHomeState(): Promise<HomeState> {
-  const provider = getProvider();
+  const provider = await getProvider();
   let raw: Device[] = [];
   let error: string | null = null;
   try {
@@ -75,5 +90,5 @@ export async function getHomeState(): Promise<HomeState> {
 }
 
 export async function sendCommand(id: string, cmd: Command) {
-  await getProvider().command(id, cmd);
+  await (await getProvider()).command(id, cmd);
 }

@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { ActionForm, Field } from "@/components/action-form";
 import { DeviceRow } from "@/components/home/device-row";
-import { resetEnergyMapping, updateEnergyMapping, updateWeather } from "@/app/actions/home";
+import { removeConnection, resetEnergyMapping, updateEnergyMapping, updateWeather } from "@/app/actions/home";
+import { ConnectionForm } from "@/components/home/connection-form";
 import { requireAccess } from "@/lib/auth";
-import { getEnergyMapping, getHomeState, getSetting } from "@/lib/home";
+import { getConnection, getEnergyMapping, getHomeState, getSetting } from "@/lib/home";
 import type { WeatherLocation } from "@/lib/weather";
 
 export const metadata = { title: "Huis instellen" };
@@ -25,6 +26,8 @@ export default async function HomeSettingsPage() {
   const controllable = state.devices.filter((d) => d.kind !== "sensor");
   const rooms = [...new Set(state.devices.map((d) => d.room).filter((r): r is string => !!r))].sort((a, b) => a.localeCompare(b, "nl"));
   const isSim = state.provider === "Simulator";
+  const conn = await getConnection();
+  const forcedSim = (process.env.HOME_PROVIDER ?? "").toLowerCase() === "simulator";
 
   return (
     <div className="space-y-6">
@@ -43,13 +46,33 @@ export default async function HomeSettingsPage() {
         </p>
         {isSim ? (
           <p className="text-sm text-slate-600">
-            Tot jullie verhuizen draait een voorbeeldhuis, zodat je alles al kan uitproberen. Zodra Home Assistant draait (met de Qbus-, Sonos- en
-            omvormer-integratie), vul je <code>HA_URL</code> en <code>HA_TOKEN</code> in het <code>.env</code>-bestand in en herstart je de app. De
-            stappen staan in de README.
+            {forcedSim
+              ? "De simulator staat aan via HOME_PROVIDER=simulator in .env. Haal die regel weg om Home Assistant te gebruiken."
+              : "Tot jullie verhuizen draait een voorbeeldhuis, zodat je alles al kan uitproberen. Zodra Home Assistant draait (met de Qbus-, Sonos- en omvormer-integratie), vul je hieronder het adres en een token in."}
           </p>
         ) : (
           <p className="text-sm text-slate-600">Ruimtes komen uit Home Assistant (Areas). Je kan ze hieronder per toestel overschrijven.</p>
         )}
+        <div className="space-y-3 border-t border-slate-200 pt-3">
+          <h3 className="font-semibold">Home Assistant</h3>
+          <p className="text-sm text-slate-500">
+            Maak in Home Assistant onder <em>Profiel → Beveiliging</em> een <em>long-lived access token</em> aan en plak die hier. De app test de
+            verbinding voor ze iets opslaat. De token wordt nooit meer getoond.
+          </p>
+          {conn?.source === "env" && (
+            <p className="text-sm text-slate-500">
+              Nu ingesteld via <code>HA_URL</code> en <code>HA_TOKEN</code> in <code>.env</code>. Wat je hier opslaat, gaat daarvoor.
+            </p>
+          )}
+          <ConnectionForm url={conn?.url ?? ""} tokenHint={conn ? conn.token.slice(-4) : null} />
+          {conn?.source === "app" && (
+            <form action={removeConnection}>
+              <button className="text-sm text-slate-500 underline">
+                Koppeling wissen{process.env.HA_URL && process.env.HA_TOKEN ? " (dan geldt .env weer)" : " (terug naar het voorbeeldhuis)"}
+              </button>
+            </form>
+          )}
+        </div>
       </section>
 
       <section className="card space-y-4">
