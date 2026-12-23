@@ -217,7 +217,7 @@ export function EnergyCard({ energy, big }: { energy: EnergySnapshot | null; big
   return (
     <div className="card">
       <h2 className={`mb-3 font-semibold ${big ? "text-lg" : ""}`}>Energie</h2>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className={`grid grid-cols-2 gap-3 ${big ? "" : "sm:grid-cols-4"}`}>
         {items.map((i) => (
           <div key={i.label}>
             <div className="text-sm text-slate-500">
