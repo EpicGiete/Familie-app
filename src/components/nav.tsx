@@ -32,7 +32,7 @@ export function Nav({ items }: { items: NavItem[] }) {
           <Link
             key={item.href}
             href={item.href}
-            className={`flex flex-1 flex-col items-center py-2 text-xs ${
+            className={`flex flex-auto flex-col items-center whitespace-nowrap py-2 text-[11px] ${
               isActive(item.href) ? "text-indigo-700" : "text-slate-500"
             }`}
           >
